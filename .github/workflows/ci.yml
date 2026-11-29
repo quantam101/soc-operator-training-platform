@@ -18,6 +18,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Change discipline guard
+        run: node scripts/change-discipline-guard.mjs && node --test scripts/change-discipline-guard.test.mjs
+
       - name: Shell syntax check
         run: |
           bash -n ONE_SCRIPT_ALL.sh
